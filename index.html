@@ -192,7 +192,7 @@ function render(){
   renderRole();
 }
 function canDecide(x){return x.createdBy!==role}
-function renderRole(){const t=role==="her"?"目前身分：她（可兌換獎品）":"目前身分：他（確認完會自動換回她）";$("roleNow").textContent=t;$("who").textContent=t;$("toHer").classList.toggle("hide",role==="her");$("toHim").classList.toggle("hide",role==="him");$("resetPin").classList.toggle("hide",role!=="her"||!pin)}
+function renderRole(){const t=role==="her"?"目前身分：她（可兌換獎品）":"目前身分：他（用完請按「換回她」）";$("roleNow").textContent=t;$("who").textContent=t;$("toHer").classList.toggle("hide",role==="her");$("toHim").classList.toggle("hide",role==="him");$("resetPin").classList.toggle("hide",role!=="her"||!pin)}
 function addRevoke(r,x,allowed){
   if(x.status!=="confirmed"||!x.decidedBy||x.decidedBy!==role)return;
   if(!allowed){r.appendChild(el("div","muted","這一點已用於兌換，無法撤銷"));return}
@@ -200,7 +200,7 @@ function addRevoke(r,x,allowed){
   b.onclick=()=>{if(confirm("確定要撤銷嗎？會回到「待確認」")){upd(x.id,{status:"pending",decidedBy:"",decidedAt:""});save()}};
   r.appendChild(b);
 }
-function setStatus(id,s){upd(id,{status:s,decidedAt:new Date().toISOString(),decidedBy:role});if(role==="him")role="her";save()}
+function setStatus(id,s){upd(id,{status:s,decidedAt:new Date().toISOString(),decidedBy:role});save()}
 function newId(){return Date.now()+"-"+Math.random().toString(36).slice(2,6)}
 $("addBtn").onclick=()=>{
   const when=$("useTime").checked&&$("when").value?$("when").value:nowLocal();
